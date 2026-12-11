@@ -1,0 +1,25 @@
+{
+  "name": "webauthn-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A WebAuthn and passkey test bench that runs on Cloudflare's free plan",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler pages dev",
+    "deploy": "npm run build && wrangler pages deploy --branch main",
+    "test": "node test/ceremonies.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.0"
+  },
+  "devDependencies": {
+    "@fontsource/quicksand": "^5.3.1",
+    "@fontsource/roboto-slab": "^5.3.1",
+    "@peculiar/x509": "^2.2.0",
+    "bootstrap": "^4.6.2",
+    "wrangler": "^4.173.1"
+  }
+}

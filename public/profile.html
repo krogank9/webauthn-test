@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signed in - WebAuthn Test Bench</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+  </head>
+  <body>
+    <header>
+      <div class="hero confetti">
+        <div class="pt-5 container">
+          <div class="row">
+            <div class="main-content col-md-12">
+              <div class="row mt-3">
+                <div class="hero-left order-2 col-lg-9 order-lg-1">
+                  <h5><a href="/">WebAuthn Test Bench</a></h5>
+                  <div class="row mt-3">
+                    <div class="col-lg-12">
+                      <h3>You're logged in!</h3>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-lg-8">
+                      <p>
+                        You just signed in with WebAuthn. No password crossed the network: your
+                        authenticator proved it holds a private key that belongs to this site alone,
+                        which is why a fake copy of the site could not have tricked it. To learn
+                        more about how this works, read
+                        <a href="https://webauthn.guide" target="_blank" rel="noopener">webauthn.guide</a>.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-lg-5">
+                      <button type="button" class="btn w-100 btn-primary btn-lg" id="try-again">Try it again?</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="hero-right order-1 col-lg-3 order-lg-2">
+                  <img role="presentation" alt="" class="badge-art" src="/images/badge.svg" width="300" height="320">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section>
+        <div class="row">
+          <div class="col-lg-12">
+            <h3>Credentials for <strong id="username"></strong></h3>
+            <p class="text-muted">*Credentials are stored for 24 hours after they were last used.</p>
+            <div id="profile-alert" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="row credentials-list" id="credentials"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        An unofficial, open-source test site, running on Cloudflare Pages.
+        <a href="https://github.com/krogank9/webauthn-test" target="_blank" rel="noopener">Source code on GitHub</a>.
+      </p>
+    </footer>
+
+    <script type="module" src="/js/profile.js"></script>
+  </body>
+</html>

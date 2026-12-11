@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" width="300" height="320">
+  <!-- Ribbon tails -->
+  <path d="M98 186l-34 110 44-22 26 40 28-104z" fill="#27304a"/>
+  <path d="M202 186l34 110-44-22-26 40-28-104z" fill="#3a4567"/>
+  <!-- Medal with a scalloped edge -->
+  <g fill="#c2410c">
+    <circle cx="150" cy="126" r="104"/>
+    <circle cx="150" cy="18" r="14"/>
+    <circle cx="204" cy="32" r="14"/>
+    <circle cx="244" cy="72" r="14"/>
+    <circle cx="258" cy="126" r="14"/>
+    <circle cx="244" cy="180" r="14"/>
+    <circle cx="204" cy="220" r="14"/>
+    <circle cx="150" cy="234" r="14"/>
+    <circle cx="96" cy="220" r="14"/>
+    <circle cx="56" cy="180" r="14"/>
+    <circle cx="42" cy="126" r="14"/>
+    <circle cx="56" cy="72" r="14"/>
+    <circle cx="96" cy="32" r="14"/>
+  </g>
+  <circle cx="150" cy="126" r="84" fill="#f9a14d" stroke="#fff" stroke-width="6"/>
+  <path d="M110 128l28 28 54-58" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

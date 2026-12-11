@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // A Cloudflare Pages project, served at https://webauthn-test.pages.dev
+  //
+  // The site works on whatever hostname it is reached at: the WebAuthn Relying Party ID is taken
+  // from the request, so adding a custom domain later needs no code change. Passkeys are tied to
+  // the hostname they were made on, so ones made on one address will not work on another.
+  "name": "webauthn-test",
+  "compatibility_date": "2026-11-01",
+
+  // The pages. Cloudflare answers requests for them without running any code, so they do not
+  // count against the free plan's daily request limit. Only /api/* runs code: see functions/.
+  "pages_build_output_dir": "public",
+
+  // Registered credentials and sessions. Everything in it expires; see migrations/.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "webauthn-test",
+      "database_id": "6102ffa5-be08-4c80-a664-c8e7e6bdd7a5",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

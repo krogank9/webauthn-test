@@ -1,0 +1,24 @@
+# Installed packages. "npm install" brings them back.
+node_modules/
+
+# Wrangler's local state: the local test database, caches and logs.
+.wrangler/
+
+# Copied out of node_modules by scripts/build.mjs.
+public/vendor/
+
+# Secrets. None are needed today; these lines are here so one can never be added by accident.
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and clutter from the operating system.
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

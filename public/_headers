@@ -1,0 +1,7 @@
+# Sent with every page and file (the API sets its own headers; see src/api.js).
+# Everything the pages load comes from this site, so nothing else is allowed to run or load.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin

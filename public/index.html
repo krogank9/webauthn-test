@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WebAuthn Test Bench</title>
+    <meta name="description" content="An unofficial place to try out WebAuthn and passkeys in your browser.">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="row">
+          <div class="main-content col-md-12">
+            <div class="row">
+              <div class="hero-left order-2 col-lg-6 order-lg-1">
+                <h2>WebAuthn Test Bench</h2>
+                <h5>A place to try out WebAuthn and passkeys</h5>
+
+                <div class="mt-5 hero-form">
+                  <section class="form-group" id="webauthn" hidden>
+                    <form id="webauthn-form" novalidate>
+                      <div class="form-row">
+                        <div class="col-sm-12 mb-3">
+                          <input
+                            type="text"
+                            class="form-control form-control-lg"
+                            id="input-username"
+                            placeholder="example_username"
+                            aria-label="Username"
+                            autocomplete="username webauthn"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            maxlength="64"
+                            autofocus
+                          >
+                        </div>
+                        <div class="col-sm-12" id="alert-holder" aria-live="polite"></div>
+                      </div>
+                      <div class="form-row">
+                        <div class="col-sm-6 mb-3">
+                          <button class="btn btn-block btn-primary" type="submit" id="register-button">
+                            Register
+                          </button>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                          <button class="btn btn-block btn-primary" type="submit" id="login-button">
+                            Authenticate
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+
+                    <div id="advanced-settings" class="mb-3">
+                      <button
+                        type="button"
+                        class="btn btn-secondary mb-3"
+                        id="advanced-toggle"
+                        aria-expanded="false"
+                        aria-controls="settings-drawer"
+                      >
+                        Advanced Settings
+                      </button>
+
+                      <div class="card settings-drawer" id="settings-drawer" hidden>
+                        <div class="card-body">
+                          <div class="row">
+                            <p class="col-12 px-0 mb-1"><ins>Registration Settings</ins></p>
+
+                            <label for="regUserVerification" class="col-md-6 col-sm-12 mb-2">
+                              User Verification
+                              <br>
+                              <select id="regUserVerification" class="custom-select" data-choices="userVerification"></select>
+                            </label>
+
+                            <label for="attachment" class="col-md-6 col-sm-12 mb-2">
+                              Attachment
+                              <br>
+                              <select id="attachment" class="custom-select" data-choices="attachment"></select>
+                            </label>
+
+                            <label for="discoverableCredential" class="col-md-7 col-sm-12 mb-2">
+                              Discoverable Credential
+                              <br>
+                              <select id="discoverableCredential" class="custom-select" data-choices="discoverableCredential"></select>
+                            </label>
+
+                            <label for="attestation" class="col-md-5 col-sm-12 mb-2">
+                              Attestation
+                              <br>
+                              <select id="attestation" class="custom-select" data-choices="attestation"></select>
+                            </label>
+
+                            <section class="col-12 mb-2">
+                              <p class="mb-0" id="regPubKeyAlgs-label">Supported Public Key Algorithms<br>(most to least preferred)</p>
+                              <div class="ordered-list" id="regPubKeyAlgs" data-choices="pubKeyAlgs" role="group" aria-labelledby="regPubKeyAlgs-label"></div>
+                              <p class="mb-0 text-secondary">Order: <span data-order-of="regPubKeyAlgs"></span></p>
+                            </section>
+
+                            <section class="col-sm-12 mb-2">
+                              <p class="mb-0" id="regHints-label">Registration Hints (most to least preferred)</p>
+                              <div class="ordered-list" id="regHints" data-choices="hints" role="group" aria-labelledby="regHints-label"></div>
+                              <p class="mb-0 text-secondary">Order: <span data-order-of="regHints"></span></p>
+                            </section>
+                          </div>
+
+                          <div class="row">
+                            <p class="col-12 px-0 mb-1"><ins>Authentication Settings</ins></p>
+
+                            <label for="authUserVerification" class="col-md-6 col-sm-12 mb-2">
+                              User Verification
+                              <br>
+                              <select id="authUserVerification" class="custom-select" data-choices="userVerification"></select>
+                            </label>
+
+                            <section class="col-sm-12 mb-2">
+                              <p class="mb-0" id="authHints-label">Authentication Hints (most to least preferred)</p>
+                              <div class="ordered-list" id="authHints" data-choices="hints" role="group" aria-labelledby="authHints-label"></div>
+                              <p class="mb-0 text-secondary">Order: <span data-order-of="authHints"></span></p>
+                            </section>
+                          </div>
+
+                          <div class="row">
+                            <section class="col-12 px-0 mb-0">
+                              <button type="button" class="btn btn-warning" id="reset-settings">Reset Settings</button>
+                              <button type="button" class="btn btn-link float-right" id="tips-open">(tips &amp; tricks)</button>
+                            </section>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <dialog id="tips" aria-labelledby="tips-title">
+                      <p class="h5" id="tips-title">Advanced Settings Tips &amp; Tricks</p>
+                      <p>A few things this page can do that are easy to miss:</p>
+                      <ul>
+                        <li>
+                          Every change you make in Advanced Settings is written into the address bar.
+                          <strong>Share that URL</strong> and the page opens with the same settings.
+                        </li>
+                        <li>
+                          You can click <strong>Authenticate</strong> with the username box empty, to
+                          test signing in without a username.
+                        </li>
+                        <li>
+                          Changing <strong>Authentication Settings &gt; User Verification</strong> restarts
+                          passkey autofill with the new setting.
+                        </li>
+                        <li>
+                          The username is remembered between visits. Empty the box, or click
+                          <strong>Reset Settings</strong>, to forget it.
+                        </li>
+                        <li>
+                          Add <strong>?debug=true</strong> to the address and press Enter to see more
+                          low-level detail about each credential after you sign in. It stays on in
+                          this browser until you use <strong>?debug=false</strong>.
+                        </li>
+                      </ul>
+                      <button type="button" class="btn btn-primary" id="tips-close" autofocus>Close</button>
+                    </dialog>
+                  </section>
+
+                  <h2 id="unsupported" hidden>WebAuthn isn't supported here. Please try a current browser.</h2>
+                  <noscript><p>This page needs JavaScript: WebAuthn is a JavaScript API.</p></noscript>
+                </div>
+              </div>
+              <div class="hero-right order-1 col-lg-6 order-lg-2">
+                <img role="presentation" class="main" alt="" src="/images/hero.svg" width="560" height="520">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <div class="row">
+          <div class="col-lg-5 d-flex justify-content-center align-items-start">
+            <img role="presentation" alt="" src="/images/shield.svg" width="320" height="320">
+          </div>
+          <div class="col-lg-7">
+            <h3>What is WebAuthn?</h3>
+            <p>
+              WebAuthn is the browser feature behind passkeys and security keys. Instead of a
+              password, your device makes a key pair for each site: the site keeps the public half,
+              and the private half never leaves your phone, computer or key. Signing in is a matter
+              of proving you hold it, usually with a fingerprint, a face or a PIN. Every current
+              browser and operating system supports it.
+            </p>
+            <p>
+              This page lets you register a credential and sign in with it, with every option
+              there to change. For a gentle introduction, read
+              <a href="https://webauthn.guide" target="_blank" rel="noopener">webauthn.guide</a>.
+              To add passkeys to your own site, start at
+              <a href="https://passkeys.dev" target="_blank" rel="noopener">passkeys.dev</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="libraries">
+        <div class="row">
+          <div class="mx-0 col-lg-12 libraries-header">
+            <h3>Using WebAuthn</h3>
+            <p>Open-source libraries for adding WebAuthn to a site:</p>
+          </div>
+        </div>
+        <div class="row" id="libraries"></div>
+      </section>
+
+      <section class="libraries">
+        <div class="row">
+          <div class="mx-0 col-lg-12 libraries-header">
+            <h3>Previewing WebAuthn</h3>
+            <p>Other demos you can run or read:</p>
+          </div>
+        </div>
+        <div class="row" id="demos"></div>
+      </section>
+
+      <section class="about">
+        <h4>About this site</h4>
+        <p>
+          This is an unofficial stand-in for webauthn.io, written from scratch to work the same
+          way. It is not affiliated with webauthn.io or its creators. It is open source: the code
+          is <a href="https://github.com/krogank9/webauthn-test" target="_blank" rel="noopener">on GitHub</a>.
+        </p>
+        <p>
+          It is a test bed, not a model of good practice. Anybody can register a credential under
+          any username, and usernames are not private. Credentials are kept for 24 hours after
+          they were last used and then deleted. Nothing else about you is stored.
+        </p>
+        <p class="mb-0">
+          Relying Party ID: <code id="rp-id"></code>. Passkeys made here work only at this address.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        An unofficial, open-source test site, running on Cloudflare Pages.
+        <a href="https://github.com/krogank9/webauthn-test" target="_blank" rel="noopener">Source code on GitHub</a>.
+      </p>
+      <p>
+        Built with <a href="https://simplewebauthn.dev" target="_blank" rel="noopener">SimpleWebAuthn</a>,
+        the JavaScript sibling of
+        <a href="https://github.com/duo-labs/py_webauthn" target="_blank" rel="noopener">py_webauthn</a>.
+        <a href="/vendor/licenses.txt">Open-source notices</a>.
+      </p>
+    </footer>
+
+    <script src="/vendor/simplewebauthn-browser.umd.min.js"></script>
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>

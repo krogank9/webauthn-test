@@ -1,0 +1,473 @@
+/* The site's own styles, on top of Bootstrap 4 (vendor/bootstrap.min.css). */
+
+/* Fonts, served from this site (copied in by scripts/build.mjs) */
+
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../vendor/fonts/quicksand-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/fonts/quicksand-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../vendor/fonts/quicksand-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Quicksand";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/fonts/quicksand-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Slab";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/fonts/roboto-slab-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Slab";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/fonts/roboto-slab-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --orange-deep: #9a3412;
+  --orange-dark: #c2410c;
+  --orange: #f38020;
+  --orange-soft: #fdba74;
+  --orange-pale: #ffedd5;
+  --navy: #27304a;
+  --ink: #212529;
+}
+
+/* Type */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Quicksand", sans-serif;
+}
+
+p,
+li,
+span,
+input,
+label,
+select,
+.form-control {
+  font-family: "Roboto Slab", serif;
+  font-size: 16px;
+}
+
+h2 {
+  font-weight: normal;
+  font-size: 40px;
+  line-height: normal;
+}
+
+h3 {
+  font-size: 28px;
+  font-weight: normal;
+}
+
+h4 {
+  font-size: 24px;
+  line-height: 33px;
+  font-weight: normal;
+}
+
+h5 {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+@media (min-width: 992px) {
+  h2 {
+    font-size: 68px;
+    line-height: 72px;
+  }
+
+  h3 {
+    font-size: 48px;
+    line-height: normal;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+a,
+a:hover,
+a:focus {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+p a,
+p a:hover {
+  text-decoration: underline;
+}
+
+img {
+  width: 100%;
+}
+
+img.icon {
+  width: auto;
+}
+
+section,
+header,
+footer {
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 992px) {
+  section,
+  header,
+  footer {
+    margin-bottom: 5.5rem;
+  }
+
+  .container {
+    max-width: 970px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Buttons and form controls, in orange */
+
+.btn {
+  border-radius: 6px;
+}
+
+.btn-lg {
+  padding: 1rem 1rem;
+  font-size: 1.125rem;
+}
+
+.btn-primary,
+.btn-primary:disabled {
+  color: #fff;
+  background-color: var(--orange-dark);
+  border-color: var(--orange-dark);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active {
+  color: #fff;
+  background-color: var(--orange-deep);
+  border-color: var(--orange-deep);
+}
+
+.btn-secondary {
+  color: #fff;
+  background-color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:not(:disabled):not(.disabled):active {
+  color: #fff;
+  background-color: #1a2136;
+  border-color: #1a2136;
+}
+
+.btn-secondary.btn-light,
+.btn-secondary.btn-light:hover,
+.btn-secondary.btn-light:focus,
+.btn-secondary.btn-light:not(:disabled):not(.disabled):active {
+  color: var(--ink);
+  background-color: #fff;
+  border-color: #fff;
+}
+
+.btn-link,
+.btn-link:hover {
+  color: var(--orange-deep);
+}
+
+.btn:focus,
+.btn-primary:focus,
+.btn-secondary:focus,
+.btn-primary:not(:disabled):not(.disabled):active:focus,
+.btn-secondary:not(:disabled):not(.disabled):active:focus,
+.form-control:focus,
+.custom-select:focus,
+.custom-control-input:focus ~ .custom-control-label::before {
+  box-shadow: 0 0 0 0.2rem rgba(194, 65, 12, 0.3);
+}
+
+.form-control:focus,
+.custom-select:focus,
+.custom-control-input:focus:not(:checked) ~ .custom-control-label::before {
+  border-color: var(--orange);
+}
+
+.custom-control-input:checked ~ .custom-control-label::before,
+.custom-control-input:not(:disabled):active ~ .custom-control-label::before {
+  color: #fff;
+  border-color: var(--orange-dark);
+  background-color: var(--orange-dark);
+}
+
+.bg-primary {
+  background-color: var(--orange-dark) !important;
+}
+
+/* The top of each page */
+
+.hero {
+  margin-bottom: 3rem;
+  overflow: hidden;
+  background-color: #fbb469;
+  background-image: linear-gradient(-67deg, #f38020 0%, #f8a04a 28%, #fdc98b 68%, #ffe0b8 100%);
+}
+
+.hero.confetti {
+  background-image: url("../images/confetti.svg"),
+    linear-gradient(-67deg, #f38020 0%, #f8a04a 28%, #fdc98b 68%, #ffe0b8 100%);
+  background-repeat: no-repeat;
+  background-position: top center, center;
+  background-size: auto, cover;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    margin-bottom: 5.5rem;
+    background-image: url("../images/hero-wave.svg"),
+      linear-gradient(-67deg, #f38020 0%, #f8a04a 28%, #fdc98b 68%, #ffe0b8 100%);
+    background-repeat: no-repeat;
+    /* The wave sits a pixel low so no sliver of the gradient shows beneath it. */
+    background-position: center bottom -1px, center;
+    background-size: 100% 110px, cover;
+  }
+
+  .hero.confetti {
+    background-image: url("../images/confetti.svg"), url("../images/hero-wave.svg"),
+      linear-gradient(-67deg, #f38020 0%, #f8a04a 28%, #fdc98b 68%, #ffe0b8 100%);
+    background-position: top center, center bottom -1px, center;
+    background-size: auto, 100% 110px, cover;
+  }
+
+  .hero > .container {
+    min-height: 594px;
+    /* Room for the wave, so an open settings drawer never runs into it. */
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero > .container {
+    padding-bottom: 60px;
+  }
+
+  .main-content {
+    padding: 0 20px;
+  }
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-left h5 a {
+  font-weight: 500;
+}
+
+@media (min-width: 992px) {
+  .hero-left {
+    margin-top: 48px;
+  }
+
+  .hero-right img.main {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    width: 540px;
+  }
+
+  .hero-right img.badge-art {
+    position: absolute;
+    top: 30px;
+    left: -10%;
+    width: 260px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-right {
+    text-align: center;
+    padding-top: 1.5rem;
+  }
+
+  .hero-right img.main {
+    max-width: 420px;
+  }
+
+  .hero-right img.badge-art {
+    max-width: 150px;
+    margin-bottom: 1rem;
+  }
+}
+
+/* The form in the middle of it */
+
+.hero-form input.form-control {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.hero-form input.form-control::placeholder {
+  color: rgba(33, 37, 41, 0.6);
+}
+
+.hero-form .alert {
+  font-family: "Roboto Slab", serif;
+  overflow-wrap: anywhere;
+}
+
+#advanced-settings label {
+  display: block;
+}
+
+.settings-drawer .row > p {
+  font-family: "Roboto Slab", serif;
+}
+
+.ordered-list {
+  margin-bottom: 0.25rem;
+}
+
+dialog#tips {
+  max-width: 42em;
+  border: 0;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.25);
+}
+
+dialog#tips::backdrop {
+  background-color: rgb(0 0 0 / 25%);
+}
+
+body:has(dialog#tips[open]) {
+  overflow: hidden;
+}
+
+/* Sections below the fold */
+
+.intro img {
+  max-width: 300px;
+}
+
+.library {
+  display: block;
+  flex: 1;
+  border-radius: 10px;
+  padding: 20px;
+  color: #000;
+  background-color: var(--orange-pale);
+  transition: background-color 0.15s ease-in-out;
+}
+
+.library:hover,
+.library:focus {
+  color: #000;
+  background-color: #fed7aa;
+}
+
+.library h5 {
+  font-weight: 500;
+}
+
+.library span {
+  overflow-wrap: anywhere;
+}
+
+.about {
+  border-radius: 10px;
+  padding: 2rem;
+  background-color: #f4f5fa;
+}
+
+.about h4 {
+  font-weight: 500;
+}
+
+.about code {
+  color: var(--orange-deep);
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.site-footer p {
+  font-family: "Quicksand", sans-serif;
+  color: #5c6370;
+  margin-bottom: 0.5rem;
+}
+
+/* The signed-in page */
+
+.credentials-list .credential {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.credentials-list .credential li {
+  padding: 0.25rem 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.credentials-list .credential .credential-title {
+  text-align: center;
+}
+
+.credentials-list .credential .credential-title h4 {
+  margin: 0.25rem 0;
+  font-size: 20px;
+}
+
+.credentials-list .credential .credential-delete {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.credentials-list .credential .credential-delete button {
+  width: 100%;
+}
